@@ -58,6 +58,7 @@ app.post('/upload',upload.single('image'), (req, res)=>{
   })
 })
 
+
 // MongoDB configuration
 mongoose.connect("mongodb+srv://travelmate:hy6QuIubRgLzBPjm@cluster0.1pbng.mongodb.net/TravelMate");
 

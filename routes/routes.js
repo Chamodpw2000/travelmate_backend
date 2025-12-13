@@ -15,6 +15,7 @@ import { AddHospital, deleteHospital, getAllHospitals, updateHospital, viewHospi
 
 import { getPriceDistribution,getAvailabilityStatus,getLocationData,getPopularCategories,getPriceRatingData,getAreaAccommodations} from '../controller/AnalyticsController.js';
 import { AddVilla, getAllVillas, getApprovedVillas, getPendingVillas, approveVilla, rejectVilla, UpdateVilla, deleteVilla, viewVilla } from '../controller/VillaController.js';
+import { chat } from '../controller/ChatController.js';
 
 const router = express.Router()
 
@@ -159,6 +160,7 @@ router.put("/updateVilla/:id", UpdateVilla);
 router.delete("/deleteVilla", deleteVilla);
 
 router.get('/viewVilla/:id', viewVilla);
+router.post("/chat", chat);
 
 
 
