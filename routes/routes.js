@@ -14,6 +14,7 @@ import { AddNewsletterMail } from '../controller/NewsLetterController.js';
 import { AddHospital, deleteHospital, getAllHospitals, updateHospital, viewHospital } from '../controller/HospitalController.js';
 
 import { getPriceDistribution,getAvailabilityStatus,getLocationData,getPopularCategories,getPriceRatingData,getAreaAccommodations} from '../controller/AnalyticsController.js';
+import { chat } from '../controller/ChatController.js';
 
 const router = express.Router()
 
@@ -140,6 +141,8 @@ router.get("/popular-categories", getPopularCategories);
 router.get("/price-rating", getPriceRatingData);
 
 router.get("/area-count", getAreaAccommodations);
+
+router.post("/chat", chat);
 
 
 
