@@ -22,11 +22,12 @@ export async function chat(req, res) {
             case "Restaurants":
                 contextData = await RestaurantModel.find({});
                 break;
-            case "Hotels":
+            case "Accommodations":
                 contextData = await AccommodationModel.find({});
                 break;
             case "Transportation":
                 contextData = await TransportationServiceModel.find({});
+       
                 break;
             default:
                 break;
@@ -37,7 +38,7 @@ export async function chat(req, res) {
         
         if (context !== "") {
             // Call query-context endpoint for specific context
-            const response = await axios.post('http://localhost:5000/query-context', {
+            const response = await axios.post('https://travelmate-ai-chatbot-fastapi.onrender.com/query-context', {
                 question: message,
                 context: context,
                 contextData: contextData,
@@ -46,8 +47,8 @@ export async function chat(req, res) {
             reply = response.data;
         } else {
             // Call chat endpoint for "All" context
-            const response = await axios.post('http://localhost:5000/chat', {
-                message: message,
+            const response = await axios.post('https://travelmate-ai-chatbot-fastapi.onrender.com/chat', {
+                question: message,
                 thread_id: "1"  // Different users = different conversations
             });
             reply = response.data;
@@ -64,6 +65,35 @@ export async function chat(req, res) {
 
     } catch (error) {
         console.error("Error in chat controller:", error);
-        res.status(500).json({ error: "Internal server error" });
+        
+        // Handle 422 validation errors from FastAPI
+        if (error.response && error.response.status === 422) {
+            console.error("Validation error details:", JSON.stringify(error.response.data, null, 2));
+            return res.status(422).json({ 
+                error: "Invalid request format",
+                details: error.response.data.detail || error.response.data,
+                message: "The AI service rejected the request format. Check server logs for details."
+            });
+        }
+        
+        // Provide more specific error messages
+        if (error.code === 'ECONNRESET' || error.code === 'ECONNREFUSED') {
+            return res.status(503).json({ 
+                error: "AI service is unavailable",
+                details: "Cannot connect to the AI service."
+            });
+        }
+        
+        if (error.code === 'ETIMEDOUT') {
+            return res.status(504).json({ 
+                error: "Request timeout",
+                details: "The AI service took too long to respond."
+            });
+        }
+        
+        res.status(500).json({ 
+            error: "Internal server error",
+            message: error.message 
+        });
     }
 }
