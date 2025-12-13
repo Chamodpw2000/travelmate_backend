@@ -14,6 +14,7 @@ import { AddNewsletterMail } from '../controller/NewsLetterController.js';
 import { AddHospital, deleteHospital, getAllHospitals, updateHospital, viewHospital } from '../controller/HospitalController.js';
 
 import { getPriceDistribution,getAvailabilityStatus,getLocationData,getPopularCategories,getPriceRatingData,getAreaAccommodations} from '../controller/AnalyticsController.js';
+import { AddVilla, getAllVillas, getApprovedVillas, getPendingVillas, approveVilla, rejectVilla, UpdateVilla, deleteVilla, viewVilla } from '../controller/VillaController.js';
 
 const router = express.Router()
 
@@ -140,6 +141,24 @@ router.get("/popular-categories", getPopularCategories);
 router.get("/price-rating", getPriceRatingData);
 
 router.get("/area-count", getAreaAccommodations);
+
+router.post("/add-villa", AddVilla);
+
+router.get("/allVillas", getAllVillas);
+
+router.get("/approvedVillas", getApprovedVillas);
+
+router.get("/pendingVillas", getPendingVillas);
+
+router.put("/approveVilla/:id", approveVilla);
+
+router.put("/rejectVilla/:id", rejectVilla);
+
+router.put("/updateVilla/:id", UpdateVilla);
+
+router.delete("/deleteVilla", deleteVilla);
+
+router.get('/viewVilla/:id', viewVilla);
 
 
 
